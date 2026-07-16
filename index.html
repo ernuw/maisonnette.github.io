@@ -124,10 +124,12 @@
 </head>
 <body>
 
-    <nav>
+  <nav>
     <a href="index.html" class="active">Le Gîte</a>
     <a href="dispo.html">Disponibilités</a>
-    <a href="alentours.html">Aux alentours</a> <!-- Nouveau lien -->
+    <a href="alentours.html">Aux alentours</a>
+    <!-- Nouveau lien protégé -->
+    <a href="#" onclick="checkPassword()">Livret accueil</a>
     <a href="test.html" class="hidden-link">Test</a>
 </nav>
 
@@ -309,5 +311,15 @@
             <i class="fab fa-whatsapp"></i> 
         </a>
     </div>
+    <script>
+    function checkPassword() {
+        const password = prompt("Veuillez entrer le code d'accès pour le livret :");
+        if (password === "lamaisonnette1648") {
+            window.location.href = "livret.html";
+        } else if (password !== null) {
+            alert("Code incorrect.");
+        }
+    }
+</script>
 </body>
 </html>
