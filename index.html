@@ -26,9 +26,17 @@
         /* Variables de couleurs */
         :root {
             --primary: #2980b9;
+            --primary-dark: #1f6391;
+            --primary-soft: #ebf5fb;
             --secondary: #27ae60;
+            --secondary-soft: #eafaf1;
+            --accent: #d38b34;
+            --accent-soft: #fdf5e6;
             --dark: #2c3e50;
+            --muted: #64748b;
             --light: #f8f9fa;
+            --page-bg: #f2f5f8;
+            --border: #dce4ec;
         }
 
         body { 
@@ -36,26 +44,30 @@
             line-height: 1.6; 
             color: var(--dark); 
             margin: 0; 
-            background-color: white;
+            background-color: var(--page-bg);
         }
 
         /* Navigation */
         nav { 
             text-align: center; 
-            padding: 20px; 
+            padding: 18px 20px; 
             background: white;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 12px rgba(44, 62, 80, 0.06);
         }
         nav a { 
             text-decoration: none; 
-            color: #7f8c8d; 
+            color: var(--muted); 
             font-weight: 600; 
-            margin: 0 15px;
+            margin: 0 14px;
+            padding: 6px 4px;
             transition: 0.3s;
         }
+        nav a:hover { color: var(--primary); }
         nav a.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
 
         /* Lien Invisible */
@@ -68,54 +80,233 @@
 
         /* Section Hero (Bannière) */
         .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.062), rgba(0, 0, 0, 0.055)), 
+            background: linear-gradient(rgba(22, 36, 52, 0.42), rgba(22, 36, 52, 0.56)), 
                         url('images/splash.jpg');
             background-size: cover;
             background-position: center;
-            height: 60vh;
+            min-height: 58vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             color: white;
             text-align: center;
-            padding: 0 20px;
+            padding: 40px 20px;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
         }
-        .hero h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); line-height: 1.1; }
-        .hero h1 span { font-size: 0.7em; opacity: 0.9; } 
-        .hero p { font-size: 1.2em; max-width: 600px; }
+        .hero-badge {
+            width: 82px;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            margin-bottom: 16px;
+        }
+        .hero h1 { font-size: 3em; margin: 0 0 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.55); line-height: 1.15; }
+        .hero h1 span { font-size: 0.68em; opacity: 0.95; font-weight: 600; color: #fdebd0; } 
+        .hero p { font-size: 1.18em; max-width: 620px; text-shadow: 0 1px 6px rgba(0,0,0,0.5); margin: 0 0 8px; }
 
         .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
 
+        /* Cadres génériques pour les sections */
+        .section-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px 30px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.06);
+        }
+        .section-card--blue { border-top: 4px solid var(--primary); }
+        .section-card--green { border-top: 4px solid var(--secondary); }
+        .section-card--accent { border-top: 4px solid var(--accent); }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.75em;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Points clés (Tarif, Accueil, Animaux) */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-top: 28px;
+        }
+        .highlight-box {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 15px;
+            text-align: center;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .highlight-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(44, 62, 80, 0.08);
+        }
+        .highlight-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15em;
+            margin-bottom: 8px;
+        }
+        .highlight-icon--blue { background: var(--primary-soft); color: var(--primary); }
+        .highlight-icon--accent { background: var(--accent-soft); color: var(--accent); }
+        .highlight-icon--green { background: var(--secondary-soft); color: var(--secondary); }
+
+        /* Grille des équipements */
         .features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 18px;
             text-align: center;
-            margin: 40px 0;
+            margin: 32px 0;
         }
-        .feature-item { padding: 20px; background: var(--light); border-radius: 10px; }
-        .feature-item strong { display: block; margin-top: 10px; }
+        .feature-item {
+            padding: 22px 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--primary);
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(44, 62, 80, 0.05);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .feature-item:nth-child(even) { border-bottom-color: var(--secondary); }
+        .feature-item:nth-child(3) { border-bottom-color: var(--accent); }
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(44, 62, 80, 0.1);
+        }
+        .feature-emoji { font-size: 1.7em; display: inline-block; margin-bottom: 6px; }
+        .feature-item strong { display: block; margin-top: 6px; color: var(--dark); font-size: 0.96em; }
 
+        /* Galerie */
+        .gallery-frame {
+            position: relative;
+            max-width: 1000px;
+            margin: 32px auto;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 5px solid white;
+            outline: 1px solid var(--border);
+            box-shadow: 0 10px 28px rgba(44, 62, 80, 0.12);
+            background: #111;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--dark);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            transition: background 0.25s, color 0.25s;
+        }
+        .carousel-btn:hover { background: var(--primary); color: white; }
+
+        /* Boutons d'action */
         .cta-button {
             display: inline-block;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 15px 30px;
+            padding: 15px 32px;
             text-decoration: none;
             border-radius: 30px;
             font-weight: bold;
-            font-size: 1.1em;
-            margin-top: 20px;
+            font-size: 1.08em;
+            margin-top: 22px;
+            box-shadow: 0 4px 15px rgba(41, 128, 185, 0.35);
             transition: 0.3s;
         }
-        .cta-button:hover { background: #1a5276; transform: translateY(-2px); }
+        .cta-button:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(41, 128, 185, 0.45); }
 
-        footer { text-align: center; padding: 40px; color: #7f8c8d; font-size: 0.9em; border-top: 1px solid #eee; margin-top: 40px; }
+        /* Formulaire */
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+            background: #f8fafc;
+            color: var(--dark);
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
+        }
+
+        /* Plateformes */
+        .platform-btn {
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 10px;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .platform-btn--booking {
+            color: #003580;
+            background: #f0f4fa;
+            border: 2px solid #003580;
+        }
+        .platform-btn--booking:hover { background: #003580; color: white; transform: translateY(-2px); }
+        .platform-btn--airbnb {
+            color: #d93b41;
+            background: #fff3f3;
+            border: 2px solid #FF5A5F;
+        }
+        .platform-btn--airbnb:hover { background: #FF5A5F; color: white; transform: translateY(-2px); }
+
+        /* Pied de page */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            font-size: 0.9em;
+            background: #e9eff5;
+            border-top: 3px solid var(--primary);
+            margin-top: 40px;
+        }
 
         @media (max-width: 600px) {
-            .hero h1 { font-size: 2.2em; }
-            .carousel-slides { height: 300px !important; }
+            nav a { margin: 0 8px; font-size: 0.95em; }
+            .hero h1 { font-size: 2.1em; }
+            .section-card { padding: 24px 18px; }
+            .carousel-slides { height: 280px !important; }
         }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -134,42 +325,48 @@
 </nav>
 
     <header class="hero">
-        <img src="images/coquille.jpg" alt="Coquille Saint-Jacques" style="width: 80px; height: auto; opacity: 0.6; margin-bottom: 15px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));">
+        <img src="images/coquille.jpg" alt="Coquille Saint-Jacques" class="hero-badge">
         <h1>Maison de vacances<br><span>Gîte d'étape</span></h1>
         <p>Un séjour paisible au cœur des Causses du Lot, sur le chemin de Compostelle (GR65)</p>
         <a href="dispo.html" class="cta-button">Vérifier les disponibilités</a>
     </header>
 
     <div class="container">
-        <section id="description" style="text-align: center;">
-            <h2>Bienvenue à La Maisonnette</h2>
-            <p>Maison de vacances et Gîte d'étape à Saint-Jean de Laur. En vacances, en randonnée ou en pélerinage sur le chemin de Compostelle, profitez d'un gîte tout confort, du jardin, de la piscine, pour un séjour apaisant dans le Quercy.</p>
+        <section id="description" class="section-card section-card--blue" style="text-align: center;">
+            <h2 class="section-title">Bienvenue à La Maisonnette</h2>
+            <p style="max-width: 760px; margin: 18px auto 0; color: #3b4d61;">Maison de vacances et Gîte d'étape à Saint-Jean de Laur. En vacances, en randonnée ou en pélerinage sur le chemin de Compostelle, profitez d'un gîte tout confort, du jardin, de la piscine, pour un séjour apaisant dans le Quercy.</p>
             
-            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin: 30px 0; padding: 20px; background: var(--light); border-radius: 15px;">
-                <div style="text-align: center;">
-                    <i class="fa-solid fa-euro-sign" style="color: var(--primary); font-size: 1.2em;"></i>
-                    <p style="margin: 5px 0;"><strong>Dès 60 € / nuitée</strong><br><small style="color: #7f8c8d;">(selon saison)</small></p>
+            <div class="highlights">
+                <div class="highlight-box">
+                    <div class="highlight-icon highlight-icon--blue">
+                        <i class="fa-solid fa-euro-sign"></i>
+                    </div>
+                    <p style="margin: 4px 0 0;"><strong>Dès 60 € / nuitée</strong><br><small style="color: var(--muted);">(selon saison)</small></p>
                 </div>
-                <div style="text-align: center;">
-                    <i class="fa-solid fa-users" style="color: var(--primary); font-size: 1.2em;"></i>
-                    <p style="margin: 5px 0;"><strong>Accueil</strong><br><small style="color: #7f8c8d;">jusqu'à 2 personnes</small></p>
+                <div class="highlight-box">
+                    <div class="highlight-icon highlight-icon--accent">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p style="margin: 4px 0 0;"><strong>Accueil</strong><br><small style="color: var(--muted);">jusqu'à 2 personnes</small></p>
                 </div>
-                <div style="text-align: center;">
-                    <i class="fa-solid fa-paw" style="color: var(--primary); font-size: 1.2em;"></i>
-                    <p style="margin: 5px 0;"><strong>Animaux</strong><br><small style="color: #7f8c8d;">acceptés avec plaisir</small></p>
+                <div class="highlight-box">
+                    <div class="highlight-icon highlight-icon--green">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <p style="margin: 4px 0 0;"><strong>Animaux</strong><br><small style="color: var(--muted);">acceptés avec plaisir</small></p>
                 </div>
             </div>
         </section>
 
         <section class="features">
-            <div class="feature-item">☕<br><strong>Cuisine équipée</strong></div>
-            <div class="feature-item">🛌<br><strong>Draps & Serviettes</strong></div>
-            <div class="feature-item">🏊<br><strong>Piscine (Mai à Septembre)</strong></div>
-            <div class="feature-item">🚗<br><strong>Parking voiture et vélos</strong></div>
-            <div class="feature-item">📡<br><strong>Wi-Fi</strong></div>
+            <div class="feature-item"><span class="feature-emoji">☕</span><strong>Cuisine équipée</strong></div>
+            <div class="feature-item"><span class="feature-emoji">🛌</span><strong>Draps &amp; Serviettes</strong></div>
+            <div class="feature-item"><span class="feature-emoji">🏊</span><strong>Piscine (Mai à Septembre)</strong></div>
+            <div class="feature-item"><span class="feature-emoji">🚗</span><strong>Parking voiture et vélos</strong></div>
+            <div class="feature-item"><span class="feature-emoji">📡</span><strong>Wi-Fi</strong></div>
         </section>
 
-   <section id="galerie" style="position: relative; max-width: 1000px; margin: 40px auto; overflow: hidden; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background: #000;">
+   <section id="galerie" class="gallery-frame">
     <div class="carousel-slides" style="display: flex; transition: transform 0.5s ease-in-out; height: 500px;">
         <img src="images/20260521_121603.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
         <img src="images/20260407_121620.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
@@ -185,8 +382,8 @@
         <img src="images/IMG_9420.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
     </div>
 
-    <button onclick="moveSlide(-1)" style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10;">❮</button>
-    <button onclick="moveSlide(1)" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 10;">❯</button>
+    <button onclick="moveSlide(-1)" class="carousel-btn" style="left: 15px;">❮</button>
+    <button onclick="moveSlide(1)" class="carousel-btn" style="right: 15px;">❯</button>
     
     <div id="dot-container" style="position: absolute; bottom: 15px; width: 100%; text-align: center; z-index: 10;">
         <span class="dot" onclick="currentDiv(0)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
@@ -204,65 +401,65 @@
     </div>
 </section>
 
-        <section id="localisation" style="text-align: center; margin-bottom: 40px;">
-            <h2>Où nous trouver ?</h2>
-            <p><strong>149, route de Cajarc, 46260 Saint-Jean de Laur</strong></p>
-            <p><small>(À côté de la mairie - Proche Cajarc et Limogne-en-Quercy)</small></p>
+        <section id="localisation" class="section-card section-card--green" style="text-align: center;">
+            <div class="highlight-icon highlight-icon--green" style="margin-bottom: 10px;">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h2 class="section-title">Où nous trouver ?</h2>
+            <p style="margin: 16px 0 4px; font-size: 1.08em;"><strong>149, route de Cajarc, 46260 Saint-Jean de Laur</strong></p>
+            <p style="margin: 0 0 22px; color: var(--muted);"><small>(À côté de la mairie - Proche Cajarc et Limogne-en-Quercy)</small></p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=44.42072,1.83429" 
+               target="_blank" 
+               style="display: inline-block; background: linear-gradient(135deg, #27ae60, #219150); color: white; padding: 14px 28px; text-decoration: none; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 14px rgba(39, 174, 96, 0.3); transition: 0.3s;">
+                📍 Lancer l'itinéraire vers le gîte
+            </a>
+            <p style="font-size: 0.85em; color: var(--muted); margin: 12px 0 0;">
+                (Coordonnées GPS : 44.42072, 1.83429)
+            </p>
         </section>
 
-        <section id="contact" style="background: var(--light); padding: 40px; border-radius: 10px; margin-bottom: 30px;">
-            <h2 style="text-align: center; color: var(--dark);">Nous contacter</h2>
-            <p style="text-align: center; margin-bottom: 30px;">Une question ? Envoyez-nous un message direct.</p>
+        <section id="contact" class="section-card section-card--blue">
+            <h2 class="section-title">Nous contacter</h2>
+            <p style="text-align: center; color: var(--muted); margin: 12px 0 28px;">Une question ? Envoyez-nous un message direct.</p>
             
             <form action="https://formspree.io/f/mpqojdra" method="POST" style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px;">
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                     <div style="flex: 1; min-width: 250px;">
-                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 5px;">Objet</label>
-                        <select name="objet" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit;">
+                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Objet</label>
+                        <select name="objet" class="form-control">
                             <option value="Demande d'information">Demande d'information</option>
                             <option value="Demande de réservation">Demande de réservation</option>
                         </select>
                     </div>
                     <div style="flex: 1; min-width: 250px;">
-                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 5px;">Votre Email</label>
-                        <input type="email" name="email" required placeholder="votre@email.com" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Votre Email</label>
+                        <input type="email" name="email" required placeholder="votre@email.com" class="form-control">
                     </div>
                 </div>
                 <div>
-                    <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 5px;">Votre message</label>
-                    <textarea name="message" rows="5" required placeholder="Précisez vos dates ou vos questions..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-family: inherit;"></textarea>
+                    <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Votre message</label>
+                    <textarea name="message" rows="5" required placeholder="Précisez vos dates ou vos questions..." class="form-control"></textarea>
                 </div>
-                <button type="submit" class="cta-button" style="border: none; cursor: pointer; width: 100%; margin-top: 10px;">
+                <button type="submit" class="cta-button" style="border: none; cursor: pointer; width: 100%; margin-top: 8px;">
                     Envoyer ma demande
                 </button>
             </form>
         </section>
 
-        <section id="plateformes" style="text-align: center; padding: 20px; margin-top: 20px;">
-            <p style="font-weight: 600; color: var(--dark); margin-bottom: 20px;">Et si vous souhaitez passer par une plateforme, voici les liens pour la réservation :</p>
-            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                <a href="https://www.booking.com/hotel/fr/charmant-gite-en-pierres-saint-jean-de-laur.fr.html" target="_blank" style="text-decoration: none; color: #003580; font-weight: bold; padding: 10px 20px; border: 2px solid #003580; border-radius: 8px; transition: 0.3s;">
+        <section id="plateformes" class="section-card section-card--accent" style="text-align: center;">
+            <p style="font-weight: 600; color: var(--dark); margin: 0 0 20px;">Et si vous souhaitez passer par une plateforme, voici les liens pour la réservation :</p>
+            <div style="display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;">
+                <a href="https://www.booking.com/hotel/fr/charmant-gite-en-pierres-saint-jean-de-laur.fr.html" target="_blank" class="platform-btn platform-btn--booking">
                     <i class="fa-solid fa-hotel"></i> Booking
                 </a>
-                <a href="https://www.airbnb.fr/rooms/1290374906466287292" target="_blank" style="text-decoration: none; color: #FF5A5F; font-weight: bold; padding: 10px 20px; border: 2px solid #FF5A5F; border-radius: 8px; transition: 0.3s;">
+                <a href="https://www.airbnb.fr/rooms/1290374906466287292" target="_blank" class="platform-btn platform-btn--airbnb">
                     <i class="fa-brands fa-airbnb"></i> Airbnb
                 </a>
             </div>
         </section>
     </div>
 
-    <div style="text-align: center; margin: 50px 0;">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=44.42072,1.83429" 
-           target="_blank" 
-           style="display: inline-block; background-color: #2ecc71; color: white; padding: 16px 32px; text-decoration: none; border-radius: 50px; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3); transition: 0.3s;">
-            📍 Lancer l'itinéraire vers le gîte
-        </a>
-        <p style="font-size: 0.9em; color: #7f8c8d; margin-top: 12px; font-family: sans-serif;">
-            (Coordonnées GPS : 44.42072, 1.83429)
-        </p>
-    </div>
-
-    <footer style="text-align: center; padding: 40px; color: #7f8c8d; font-size: 0.9em; border-top: 1px solid #eee; margin-top: 40px;">
+    <footer>
                 
     <p>© 2026 - <a href="https://soundcloud.com/ericknuwendam" target="_blank" style="text-decoration: none; color: inherit; cursor: default;"> </a> -- Gîte La Maisonnette</p>
 
@@ -270,10 +467,10 @@
             Crédit photo (Bannière) : <strong>Aude Leconte - Lot Tourisme</strong>
         </p>
         <p>
-            <a href="mentions-legales.html" style="color: #7f8c8d; text-decoration: underline;">Mentions Légales & RGPD</a>
+            <a href="mentions-legales.html" style="color: var(--primary); text-decoration: underline;">Mentions Légales &amp; RGPD</a>
         </p>
         <div style="margin-top: 25px; text-align: center;">
-            <img src="images/LOGO-OTFigeac_quadri_WEB.jpg" alt="Office de Tourisme Figeac, Causses et Vallées du Lot" style="max-width: 200px; width: 100%; height: auto; display: inline-block;">
+            <img src="images/LOGO-OTFigeac_quadri_WEB.jpg" alt="Office de Tourisme Figeac, Causses et Vallées du Lot" style="max-width: 200px; width: 100%; height: auto; display: inline-block; background: white; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);">
         </div>
     </footer>
 
