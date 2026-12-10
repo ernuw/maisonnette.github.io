@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Gîte La Maisonnette - Saint-Jean-de-Laur (46260) Lot, France</title>
+    <meta name="description" content="Welcome to Gîte La Maisonnette in Saint-Jean-de-Laur. Ideal stopover along the Way of Saint James (GR65) in the Lot. Book your peaceful stay in the Quercy.">
+    <!-- Ajout des mots-clés liés à SoundCloud ici -->
+    <meta name="keywords" content="Erick Nuwendam, Erick Nuwendam SoundCloud, gîte de charme, piscine, nature, balades à vélo, VTT, radonnées pédestres,Causses du Quercy, PNR,musique Erick Nuwendam, gîte 46260, Saint-Jean de Laur, location vacances Lot, chemin de Compostelle GR65, gîte étape Lot, holiday cottage Lot, Camino de Santiago">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Script de connexion invisible pour Google (données structurées) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Erick Nuwendam",
+      "url": "https://gite-la-maisonnette-46260.fr/",
+      "sameAs": [
+        "https://soundcloud.com/ericknuwendam"
+      ]
+    }
+    </script>
+
+    <style>
+        /* Variables de couleurs */
+        :root {
+            --primary: #2980b9;
+            --primary-dark: #1f6391;
+            --primary-soft: #ebf5fb;
+            --secondary: #27ae60;
+            --secondary-soft: #eafaf1;
+            --accent: #d38b34;
+            --accent-soft: #fdf5e6;
+            --dark: #2c3e50;
+            --muted: #64748b;
+            --light: #f8f9fa;
+            --page-bg: #f2f5f8;
+            --border: #dce4ec;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            line-height: 1.6; 
+            color: var(--dark); 
+            margin: 0; 
+            background-color: var(--page-bg);
+        }
+
+        /* Navigation */
+        nav { 
+            text-align: center; 
+            padding: 18px 180px; 
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-top: 4px solid var(--primary);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 12px rgba(44, 62, 80, 0.06);
+        }
+        .nav-links {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+        }
+        nav a { 
+            text-decoration: none; 
+            color: var(--muted); 
+            font-weight: 600; 
+            margin: 0 8px;
+            padding: 6px 4px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: var(--primary); }
+        nav a.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+        /* Sélecteur de langue en haut à droite */
+        .lang-switcher {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1010;
+        }
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--dark);
+            box-shadow: 0 2px 6px rgba(44, 62, 80, 0.06);
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+        .lang-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .lang-flag {
+            width: 20px;
+            height: 14px;
+            border-radius: 2px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
+            display: block;
+        }
+        .lang-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 6px;
+            min-width: 155px;
+            box-shadow: 0 10px 25px rgba(44, 62, 80, 0.14);
+            list-style: none;
+            margin: 0;
+            text-align: left;
+        }
+        .lang-switcher.open .lang-menu {
+            display: block;
+        }
+        .lang-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: var(--dark);
+            font-size: 0.9em;
+            font-weight: 600;
+            border-bottom: none;
+        }
+        .lang-menu a:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .lang-menu a.current-lang {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        /* Lien Invisible */
+        .hidden-link {
+            opacity: 0;
+            cursor: default;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        /* Section Hero (Bannière) */
+        .hero {
+            background: linear-gradient(rgba(22, 36, 52, 0.42), rgba(22, 36, 52, 0.56)), 
+                        url('images/splash.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 58vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+        }
+        .hero-badge {
+            width: 82px;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            margin-bottom: 16px;
+        }
+        .hero h1 { font-size: 3em; margin: 0 0 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.55); line-height: 1.15; }
+        .hero h1 span { font-size: 0.68em; opacity: 0.95; font-weight: 600; color: #fdebd0; } 
+        .hero p { font-size: 1.18em; max-width: 620px; text-shadow: 0 1px 6px rgba(0,0,0,0.5); margin: 0 0 8px; }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+
+        /* Cadres génériques pour les sections */
+        .section-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px 30px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.06);
+        }
+        .section-card--blue { border-top: 4px solid var(--primary); }
+        .section-card--green { border-top: 4px solid var(--secondary); }
+        .section-card--accent { border-top: 4px solid var(--accent); }
+
+        .section-title {
+            text-align: center;
+            color: var(--dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.75em;
+        }
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Points clés (Tarif, Accueil, Animaux) */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-top: 28px;
+        }
+        .highlight-box {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 15px;
+            text-align: center;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .highlight-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(44, 62, 80, 0.08);
+        }
+        .highlight-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15em;
+            margin-bottom: 8px;
+        }
+        .highlight-icon--blue { background: var(--primary-soft); color: var(--primary); }
+        .highlight-icon--accent { background: var(--accent-soft); color: var(--accent); }
+        .highlight-icon--green { background: var(--secondary-soft); color: var(--secondary); }
+
+        /* Grille des équipements */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 18px;
+            text-align: center;
+            margin: 32px 0;
+        }
+        .feature-item {
+            padding: 22px 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--primary);
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(44, 62, 80, 0.05);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+        .feature-item:nth-child(even) { border-bottom-color: var(--secondary); }
+        .feature-item:nth-child(3) { border-bottom-color: var(--accent); }
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(44, 62, 80, 0.1);
+        }
+        .feature-emoji { font-size: 1.7em; display: inline-block; margin-bottom: 6px; }
+        .feature-item strong { display: block; margin-top: 6px; color: var(--dark); font-size: 0.96em; }
+
+        /* Galerie */
+        .gallery-frame {
+            position: relative;
+            max-width: 1000px;
+            margin: 32px auto;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 5px solid white;
+            outline: 1px solid var(--border);
+            box-shadow: 0 10px 28px rgba(44, 62, 80, 0.12);
+            background: #111;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--dark);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            transition: background 0.25s, color 0.25s;
+        }
+        .carousel-btn:hover { background: var(--primary); color: white; }
+
+        /* Boutons d'action */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 15px 32px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.08em;
+            margin-top: 22px;
+            box-shadow: 0 4px 15px rgba(41, 128, 185, 0.35);
+            transition: 0.3s;
+        }
+        .cta-button:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(41, 128, 185, 0.45); }
+
+        /* Formulaire */
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+            background: #f8fafc;
+            color: var(--dark);
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
+        }
+
+        /* Plateformes */
+        .platform-btn {
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 10px;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .platform-btn--booking {
+            color: #003580;
+            background: #f0f4fa;
+            border: 2px solid #003580;
+        }
+        .platform-btn--booking:hover { background: #003580; color: white; transform: translateY(-2px); }
+        .platform-btn--airbnb {
+            color: #d93b41;
+            background: #fff3f3;
+            border: 2px solid #FF5A5F;
+        }
+        .platform-btn--airbnb:hover { background: #FF5A5F; color: white; transform: translateY(-2px); }
+
+        /* Pied de page */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            font-size: 0.9em;
+            background: #e9eff5;
+            border-top: 3px solid var(--primary);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 820px) {
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 14px 16px;
+            }
+            .nav-links {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            .lang-switcher {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav a { margin: 0 6px; font-size: 0.92em; }
+            .hero h1 { font-size: 2.1em; }
+            .section-card { padding: 24px 18px; }
+            .carousel-slides { height: 280px !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="canonical" href="https://gite-la-maisonnette-46260.fr/index-en.html" />
+    <link rel="alternate" hreflang="fr" href="https://gite-la-maisonnette-46260.fr/" />
+    <link rel="alternate" hreflang="en" href="https://gite-la-maisonnette-46260.fr/index-en.html" />
+    <link rel="alternate" hreflang="de" href="https://gite-la-maisonnette-46260.fr/index-de.html" />
+    <link rel="alternate" hreflang="es" href="https://gite-la-maisonnette-46260.fr/index-es.html" />
+    <link rel="alternate" hreflang="x-default" href="https://gite-la-maisonnette-46260.fr/" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="3150cc0f-8575-457c-b101-eca4d8d3af6c"></script>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-links">
+        <a href="index-en.html" class="active">The Cottage</a>
+        <a href="dispo.html">Availability</a>
+        <a href="alentours.html">Surroundings</a>
+        <a href="#" onclick="checkPassword()">Welcome Guide</a>
+        <a href="test.html" class="hidden-link">Test</a>
+    </div>
+    <div class="lang-switcher" id="langSwitcher">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose language">
+            <svg class="lang-flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="s-en-btn"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t-en-btn"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#s-en-btn)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t-en-btn)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+            <span>EN</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.75em; color: var(--muted);"></i>
+        </button>
+        <ul class="lang-menu" role="menu">
+            <li role="none"><a href="index.html" role="menuitem" lang="fr"><svg class="lang-flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#FFF"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg> Français</a></li>
+            <li role="none"><a href="index-en.html" class="current-lang" role="menuitem" lang="en"><svg class="lang-flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="s-en"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t-en"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#s-en)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg> English</a></li>
+            <li role="none"><a href="index-de.html" role="menuitem" lang="de"><svg class="lang-flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg> Deutsch</a></li>
+            <li role="none"><a href="index-es.html" role="menuitem" lang="es"><svg class="lang-flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg> Español</a></li>
+        </ul>
+    </div>
+</nav>
+
+    <header class="hero">
+        <img src="images/coquille.jpg" alt="Scallop shell - Way of Saint James" class="hero-badge">
+        <h1>Holiday Cottage<br><span>Stopover Gîte</span></h1>
+        <p>A peaceful stay in the heart of the Causses du Lot, along the Way of Saint James (GR65)</p>
+        <a href="dispo.html" class="cta-button">Check availability</a>
+    </header>
+
+    <div class="container">
+        <section id="description" class="section-card section-card--blue" style="text-align: center;">
+            <h2 class="section-title">Welcome to La Maisonnette</h2>
+            <p style="max-width: 760px; margin: 18px auto 0; color: #3b4d61;">Holiday cottage and stopover accommodation in Saint-Jean-de-Laur. Whether on holiday, hiking, or walking the Way of Saint James, enjoy a comfortable cottage, the garden, and the swimming pool for a relaxing stay in the Quercy.</p>
+            
+            <div class="highlights">
+                <div class="highlight-box">
+                    <div class="highlight-icon highlight-icon--blue">
+                        <i class="fa-solid fa-euro-sign"></i>
+                    </div>
+                    <p style="margin: 4px 0 0;"><strong>From €60 / night</strong><br><small style="color: var(--muted);">(depending on season)</small></p>
+                </div>
+                <div class="highlight-box">
+                    <div class="highlight-icon highlight-icon--accent">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p style="margin: 4px 0 0;"><strong>Capacity</strong><br><small style="color: var(--muted);">up to 2 guests</small></p>
+                </div>
+                <div class="highlight-box">
+                    <div class="highlight-icon highlight-icon--green">
+                        <i class="fa-solid fa-paw"></i>
+                    </div>
+                    <p style="margin: 4px 0 0;"><strong>Pets</strong><br><small style="color: var(--muted);">warmly welcome</small></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-item"><span class="feature-emoji">☕</span><strong>Equipped kitchen</strong></div>
+            <div class="feature-item"><span class="feature-emoji">🛌</span><strong>Linens &amp; Towels</strong></div>
+            <div class="feature-item"><span class="feature-emoji">🏊</span><strong>Pool (May to September)</strong></div>
+            <div class="feature-item"><span class="feature-emoji">🚗</span><strong>Car &amp; bicycle parking</strong></div>
+            <div class="feature-item"><span class="feature-emoji">📡</span><strong>Wi-Fi</strong></div>
+        </section>
+
+   <section id="galerie" class="gallery-frame">
+    <div class="carousel-slides" style="display: flex; transition: transform 0.5s ease-in-out; height: 500px;">
+        <img src="images/20260521_121603.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/20260407_121620.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/20260521_121452.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/tototata.png" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9447.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9342.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9357.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9411.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9350.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9346.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9397.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+        <img src="images/IMG_9420.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
+    </div>
+
+    <button onclick="moveSlide(-1)" class="carousel-btn" style="left: 15px;">❮</button>
+    <button onclick="moveSlide(1)" class="carousel-btn" style="right: 15px;">❯</button>
+    
+    <div id="dot-container" style="position: absolute; bottom: 15px; width: 100%; text-align: center; z-index: 10;">
+        <span class="dot" onclick="currentDiv(0)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(1)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(2)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(3)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(4)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(5)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(6)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(7)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(8)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(9)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(10)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+        <span class="dot" onclick="currentDiv(11)" style="height: 12px; width: 12px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer;"></span>
+    </div>
+</section>
+
+        <section id="localisation" class="section-card section-card--green" style="text-align: center;">
+            <div class="highlight-icon highlight-icon--green" style="margin-bottom: 10px;">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h2 class="section-title">Where to find us</h2>
+            <p style="margin: 16px 0 4px; font-size: 1.08em;"><strong>149, route de Cajarc, 46260 Saint-Jean de Laur</strong></p>
+            <p style="margin: 0 0 22px; color: var(--muted);"><small>(Next to the town hall - Near Cajarc and Limogne-en-Quercy)</small></p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=44.42072,1.83429" 
+               target="_blank" 
+               style="display: inline-block; background: linear-gradient(135deg, #27ae60, #219150); color: white; padding: 14px 28px; text-decoration: none; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 14px rgba(39, 174, 96, 0.3); transition: 0.3s;">
+                📍 Get directions to the cottage
+            </a>
+            <p style="font-size: 0.85em; color: var(--muted); margin: 12px 0 0;">
+                (GPS coordinates: 44.42072, 1.83429)
+            </p>
+        </section>
+
+        <section id="contact" class="section-card section-card--blue">
+            <h2 class="section-title">Contact us</h2>
+            <p style="text-align: center; color: var(--muted); margin: 12px 0 28px;">Have a question? Send us a direct message.</p>
+            
+            <form action="https://formspree.io/f/mpqojdra" method="POST" style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Subject</label>
+                        <select name="objet" class="form-control">
+                            <option value="Information request (EN)">Information request</option>
+                            <option value="Booking request (EN)">Booking request</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Your Email</label>
+                        <input type="email" name="email" required placeholder="your@email.com" class="form-control">
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Your message</label>
+                    <textarea name="message" rows="5" required placeholder="Specify your dates or questions..." class="form-control"></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="border: none; cursor: pointer; width: 100%; margin-top: 8px;">
+                    Send my request
+                </button>
+            </form>
+        </section>
+
+        <section id="plateformes" class="section-card section-card--accent" style="text-align: center;">
+            <p style="font-weight: 600; color: var(--dark); margin: 0 0 20px;">If you prefer to book through a platform, here are our booking links:</p>
+            <div style="display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;">
+                <a href="https://www.booking.com/hotel/fr/charmant-gite-en-pierres-saint-jean-de-laur.fr.html" target="_blank" class="platform-btn platform-btn--booking">
+                    <i class="fa-solid fa-hotel"></i> Booking
+                </a>
+                <a href="https://www.airbnb.fr/rooms/1290374906466287292" target="_blank" class="platform-btn platform-btn--airbnb">
+                    <i class="fa-brands fa-airbnb"></i> Airbnb
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+                
+    <p>© 2027 - <a href="https://soundcloud.com/ericknuwendam" target="_blank" style="text-decoration: none; color: inherit; cursor: default;"> </a> -- Gîte La Maisonnette</p>
+
+        <p style="font-size: 0.8em; margin-bottom: 15px;">
+            Photo credit (Banner): <strong>Aude Leconte - Lot Tourisme</strong>
+        </p>
+        <p>
+            <a href="mentions-legales.html" style="color: var(--primary); text-decoration: underline;">Legal Notice &amp; GDPR</a>
+        </p>
+        <div style="margin-top: 25px; text-align: center;">
+            <img src="images/LOGO-OTFigeac_quadri_WEB.jpg" alt="Figeac, Causses and Lot Valleys Tourist Office" style="max-width: 200px; width: 100%; height: auto; display: inline-block; background: white; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);">
+        </div>
+    </footer>
+
+    <script>
+        let slideIndex = 0;
+        const slidesContainer = document.querySelector('.carousel-slides');
+        const dots = document.querySelectorAll('.dot');
+
+        function updateCarousel() {
+            if (slidesContainer) {
+                slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+                dots.forEach((dot, index) => {
+                    dot.style.backgroundColor = (index === slideIndex) ? "white" : "rgba(255,255,255,0.5)";
+                });
+            }
+        }
+
+        function moveSlide(n) {
+            const total = slidesContainer.children.length;
+            slideIndex = (slideIndex + n + total) % total;
+            updateCarousel();
+        }
+
+        function currentDiv(n) {
+            slideIndex = n;
+            updateCarousel();
+        }
+
+        setInterval(() => moveSlide(1), 6000);
+        updateCarousel();
+    </script>
+
+    <div class="whatsapp-container" style="position:fixed; bottom:20px; right:20px; z-index:1000; display: flex; align-items: center; gap: 10px;">
+        <span style="background-color: white; color: #2c3e50; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border: 1px solid #eee; pointer-events: none;">
+            Contact us on WhatsApp
+        </span>
+        <a href="https://wa.me/33603276091" target="_blank" style="width:60px; height:60px; background-color:#25d366; color:#FFF; border-radius:50%; text-align:center; font-size:35px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s;">
+            <i class="fab fa-whatsapp"></i> 
+        </a>
+    </div>
+    <script>
+    function checkPassword() {
+        const password = prompt("Please enter the access code for the welcome guide:");
+        if (password === "toto") {
+            window.location.href = "livret.html";
+        } else if (password !== null) {
+            alert("Incorrect code.");
+        }
+    }
+
+    (function () {
+        const switcher = document.getElementById('langSwitcher');
+        const btn = document.getElementById('langBtn');
+        if (!switcher || !btn) return;
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = switcher.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('click', function () {
+            switcher.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    })();
+</script>
+</body>
+</html>
