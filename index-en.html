@@ -492,22 +492,107 @@
         .cta-button:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(41, 128, 185, 0.45); }
 
         /* Formulaire */
+        .contact-form {
+            max-width: 660px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 26px;
+            box-shadow: 0 8px 24px rgba(44, 62, 80, 0.06);
+            box-sizing: border-box;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .form-field { display: flex; flex-direction: column; gap: 6px; }
+        .form-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.88em;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .form-label i { color: var(--primary); font-size: 0.95em; }
+        .date-range-card {
+            background: var(--primary-soft);
+            border: 1px solid #cce3f3;
+            border-radius: 12px;
+            padding: 14px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .date-range-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .date-range-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .nights-badge {
+            font-size: 0.8em;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: white;
+            border: 1px solid #b8d8ee;
+            padding: 4px 11px;
+            border-radius: 20px;
+            display: none;
+        }
+        .nights-badge.visible { display: inline-flex; align-items: center; gap: 5px; }
         .form-control {
             width: 100%;
             padding: 12px 14px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 10px;
             box-sizing: border-box;
             font-family: inherit;
-            background: #f8fafc;
+            font-size: 0.96em;
+            background: white;
             color: var(--dark);
-            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
         }
+        .form-control:hover { border-color: #94a3b8; }
         .form-control:focus {
             outline: none;
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
+            box-shadow: 0 0 0 4px rgba(41, 128, 185, 0.14);
+        }
+        .contact-submit {
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .form-reassure {
+            text-align: center;
+            font-size: 0.82em;
+            color: var(--muted);
+            margin: 2px 0 0;
+        }
+        @media (max-width: 600px) {
+            .contact-form { padding: 20px 16px; }
+            .form-row { grid-template-columns: 1fr; }
         }
 
         /* Plateformes */
@@ -698,30 +783,55 @@
         </section>
 
         <section id="contact" class="section-card section-card--blue">
+            <div style="text-align: center; margin-bottom: 10px;">
+                <div class="highlight-icon highlight-icon--blue">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+            </div>
             <h2 class="section-title">Contact us</h2>
-            <p style="text-align: center; color: var(--muted); margin: 12px 0 28px;">Have a question? Send us a direct message.</p>
+            <p style="text-align: center; color: var(--muted); margin: 12px 0 26px;">Have a question or planning a stay? Send us a direct message.</p>
             
-            <form action="https://formspree.io/f/mpqojdra" method="POST" style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px;">
-                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Subject</label>
-                        <select name="objet" class="form-control">
+            <form action="https://formspree.io/f/mpqojdra" method="POST" class="contact-form">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="contactObjet" class="form-label"><i class="fa-solid fa-tag"></i> Subject</label>
+                        <select id="contactObjet" name="objet" class="form-control">
                             <option value="Information request (EN)">Information request</option>
                             <option value="Booking request (EN)">Booking request</option>
                         </select>
                     </div>
-                    <div style="flex: 1; min-width: 250px;">
-                        <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Your Email</label>
-                        <input type="email" name="email" required placeholder="your@email.com" class="form-control">
+                    <div class="form-field">
+                        <label for="contactEmail" class="form-label"><i class="fa-solid fa-envelope"></i> Your Email</label>
+                        <input id="contactEmail" type="email" name="email" required placeholder="your@email.com" class="form-control">
                     </div>
                 </div>
-                <div>
-                    <label style="display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 6px; color: var(--dark);">Your message</label>
-                    <textarea name="message" rows="5" required placeholder="Specify your dates or questions..." class="form-control"></textarea>
+
+                <div class="date-range-card">
+                    <div class="date-range-header">
+                        <span class="date-range-title"><i class="fa-regular fa-calendar-days"></i> Preferred dates <small style="font-weight: 400; color: var(--muted);">(optional)</small></span>
+                        <span class="nights-badge" id="nightsBadge"></span>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="dateArrivee" class="form-label"><i class="fa-solid fa-right-to-bracket"></i> Check-in</label>
+                            <input id="dateArrivee" type="date" name="arrivee" class="form-control">
+                        </div>
+                        <div class="form-field">
+                            <label for="dateDepart" class="form-label"><i class="fa-solid fa-right-from-bracket"></i> Check-out</label>
+                            <input id="dateDepart" type="date" name="depart" class="form-control">
+                        </div>
+                    </div>
                 </div>
-                <button type="submit" class="cta-button" style="border: none; cursor: pointer; width: 100%; margin-top: 8px;">
-                    Send my request
+
+                <div class="form-field">
+                    <label for="contactMessage" class="form-label"><i class="fa-solid fa-comment-dots"></i> Your message</label>
+                    <textarea id="contactMessage" name="message" rows="5" required placeholder="Tell us about your questions, number of guests, or arrival time..." class="form-control"></textarea>
+                </div>
+
+                <button type="submit" class="cta-button contact-submit">
+                    <i class="fa-solid fa-paper-plane"></i> Send my request
                 </button>
+                <p class="form-reassure"><i class="fa-solid fa-shield-heart" style="color: var(--secondary);"></i> Quick reply by email — no payment required here.</p>
             </form>
         </section>
 
@@ -912,6 +1022,40 @@
             switcher.classList.remove('open');
             btn.setAttribute('aria-expanded', 'false');
         });
+    })();
+
+    (function () {
+        const arrivee = document.getElementById('dateArrivee');
+        const depart = document.getElementById('dateDepart');
+        const badge = document.getElementById('nightsBadge');
+        if (!arrivee || !depart) return;
+        const today = new Date().toISOString().split('T')[0];
+        arrivee.min = today;
+        depart.min = today;
+
+        function updateDates() {
+            if (arrivee.value) {
+                const start = new Date(arrivee.value + 'T00:00:00');
+                const next = new Date(start);
+                next.setDate(next.getDate() + 1);
+                const minDep = next.toISOString().split('T')[0];
+                depart.min = minDep;
+                if (depart.value && depart.value < minDep) {
+                    depart.value = minDep;
+                }
+            }
+            if (badge && arrivee.value && depart.value) {
+                const nights = Math.round((new Date(depart.value + 'T00:00:00') - new Date(arrivee.value + 'T00:00:00')) / 86400000);
+                if (nights > 0) {
+                    badge.innerHTML = `<i class="fa-solid fa-moon"></i> ${nights} ${nights > 1 ? 'nights' : 'night'}`;
+                    badge.classList.add('visible');
+                    return;
+                }
+            }
+            if (badge) badge.classList.remove('visible');
+        }
+        arrivee.addEventListener('change', updateDates);
+        depart.addEventListener('change', updateDates);
     })();
 </script>
 </body>
