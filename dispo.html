@@ -139,6 +139,12 @@
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .dispo-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(62, 92, 73, 0.38); }
+        .dispo-platforms { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+        .platform-btn { text-decoration: none; font-weight: 600; font-size: 0.92em; padding: 9px 18px; border-radius: 10px; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px; }
+        .platform-btn--booking { color: #003580; background: #f0f4fa; border: 1.5px solid #003580; }
+        .platform-btn--booking:hover { background: #003580; color: white; }
+        .platform-btn--airbnb { color: #d93b41; background: #fff3f3; border: 1.5px solid #FF5A5F; }
+        .platform-btn--airbnb:hover { background: #FF5A5F; color: white; }
         iframe { width: 100%; border: none; display: none; } /* Caché par défaut */
         
         /* Style du bouton de déblocage */
@@ -243,6 +249,14 @@
             <a href="index.html#contact" class="dispo-cta-btn">
                 <i class="fa-solid fa-paper-plane"></i> Demander une réservation
             </a>
+            <div class="dispo-platforms">
+                <a href="https://www.booking.com/hotel/fr/charmant-gite-en-pierres-saint-jean-de-laur.fr.html" target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn--booking">
+                    <i class="fa-solid fa-hotel"></i> Booking
+                </a>
+                <a href="https://www.airbnb.fr/rooms/1290374906466287292" target="_blank" rel="noopener noreferrer" class="platform-btn platform-btn--airbnb">
+                    <i class="fa-brands fa-airbnb"></i> Airbnb
+                </a>
+            </div>
         </div>
     </div>
     </div>
