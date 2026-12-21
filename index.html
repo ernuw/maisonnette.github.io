@@ -25,18 +25,18 @@
     <style>
         /* Variables de couleurs */
         :root {
-            --primary: #2980b9;
-            --primary-dark: #1f6391;
-            --primary-soft: #ebf5fb;
-            --secondary: #27ae60;
-            --secondary-soft: #eafaf1;
-            --accent: #d38b34;
-            --accent-soft: #fdf5e6;
-            --dark: #2c3e50;
-            --muted: #64748b;
-            --light: #f8f9fa;
-            --page-bg: #f2f5f8;
-            --border: #dce4ec;
+            --primary: #3E5C49;
+            --primary-dark: #2C4335;
+            --primary-soft: #E9EFEA;
+            --secondary: #5B7F5E;
+            --secondary-soft: #EDF3EA;
+            --accent: #C47A3A;
+            --accent-soft: #F9EFE2;
+            --dark: #2B2A26;
+            --muted: #6A6458;
+            --light: #F7F3EC;
+            --page-bg: #F4EFE6;
+            --border: #E3D8C8;
         }
 
         body { 
@@ -51,13 +51,15 @@
         nav { 
             text-align: center; 
             padding: 18px 180px; 
-            background: white;
+            background: rgba(244, 239, 230, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             position: sticky;
             top: 0;
             z-index: 1000;
             border-top: 4px solid var(--primary);
             border-bottom: 1px solid var(--border);
-            box-shadow: 0 3px 12px rgba(44, 62, 80, 0.06);
+            box-shadow: 0 3px 14px rgba(43, 42, 38, 0.08);
         }
         .nav-links {
             display: inline-flex;
@@ -194,12 +196,16 @@
 
         /* Cadres génériques pour les sections */
         .section-card {
-            background: white;
+            background: #FFFDF9;
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 35px 30px;
             margin-bottom: 32px;
-            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.06);
+            box-shadow: 0 6px 22px rgba(43, 42, 38, 0.07);
+        }
+        #contact.section-card {
+            background: #ECE4D6;
+            border-color: #DACCB8;
         }
         .section-card--blue { border-top: 4px solid var(--primary); }
         .section-card--green { border-top: 4px solid var(--secondary); }
@@ -622,12 +628,15 @@
         /* Pied de page */
         footer {
             text-align: center;
-            padding: 40px 20px;
-            color: var(--muted);
+            padding: 44px 20px;
+            color: #E8E2D8;
             font-size: 0.9em;
-            background: #e9eff5;
-            border-top: 3px solid var(--primary);
-            margin-top: 40px;
+            background: #22332A;
+            border-top: 4px solid var(--accent);
+            margin-top: 44px;
+        }
+        footer a {
+            color: #E6B980 !important;
         }
 
         @media (max-width: 820px) {
