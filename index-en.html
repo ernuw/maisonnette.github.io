@@ -286,33 +286,194 @@
             position: relative;
             max-width: 1000px;
             margin: 32px auto;
-            overflow: hidden;
             border-radius: 16px;
-            border: 5px solid white;
-            outline: 1px solid var(--border);
-            box-shadow: 0 10px 28px rgba(44, 62, 80, 0.12);
-            background: #111;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 32px rgba(44, 62, 80, 0.12);
+            background: white;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .gallery-stage {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #0f172a;
+            cursor: zoom-in;
+        }
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            height: 500px;
+        }
+        .carousel-slides img {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            object-fit: cover;
+            user-select: none;
+            -webkit-user-drag: none;
         }
         .carousel-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             color: var(--dark);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            width: 42px;
-            height: 42px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 18px;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
             z-index: 10;
-            transition: background 0.25s, color 0.25s;
+            transition: background 0.25s, color 0.25s, transform 0.2s;
         }
-        .carousel-btn:hover { background: var(--primary); color: white; }
+        .carousel-btn:hover { background: var(--primary); color: white; transform: translateY(-50%) scale(1.06); }
+        .gallery-counter {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: white;
+            font-size: 0.85em;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .gallery-tool-btn {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            z-index: 10;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .gallery-tool-btn:hover { background: rgba(41, 128, 185, 0.9); transform: scale(1.06); }
+        .gallery-expand-btn { top: 14px; left: 14px; }
+        .gallery-play-btn { bottom: 14px; right: 14px; }
+        .gallery-thumbs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 2px 4px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+        .gallery-thumbs::-webkit-scrollbar { height: 6px; }
+        .gallery-thumbs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        .gallery-thumb {
+            width: 78px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            cursor: pointer;
+            opacity: 0.58;
+            border: 2px solid transparent;
+            transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+        }
+        .gallery-thumb:hover { opacity: 0.9; }
+        .gallery-thumb.active {
+            opacity: 1;
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+
+        /* Lightbox plein écran */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox-img {
+            max-width: 92vw;
+            max-height: 84vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            user-select: none;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+        .lightbox-counter {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95em;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-nav:hover { background: var(--primary); }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
 
         /* Boutons d'action */
         .cta-button {
@@ -490,66 +651,43 @@
         </section>
 
    <section id="galerie" class="gallery-frame">
-    <div class="carousel-slides" style="display: flex; transition: transform 0.5s ease-in-out; height: 500px;">
-        <img src="images/20260521_121603.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/20260407_121620.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/20260521_121452.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/tototata.png" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9447.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9342.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9357.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9411.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9350.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9346.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9397.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/IMG_9420.jpg" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/7f91a0cd-0e9a-470d-873e-043634cdf343.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/ef58dfe5-d6c4-45b2-a2e8-0a76e791ea86.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/95bb9e15-5d8a-4885-82ca-49c49b5cbfe9.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/89b0e83a-b7cd-4474-93c5-3df8f170c4f1.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/1b11977c-32e9-4ac4-b987-25a3e94c7944.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/5fed7ea5-8884-44a9-8b67-ef3df51a1f89.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/080fe3fc-25ea-4ece-a49a-f12813eacc5f.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/dd1a1d2c-f86c-48b4-9e5b-753011582b83.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/be3c7a51-6711-4546-8a2a-11db27f6a58e.jpeg" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/e7fed771-ff02-4ee2-a84e-b88534768620.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/92733df5-5c7d-482b-ab18-d157777bbe91.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/5171127c-9a12-4297-9d46-d52b9e25190c.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/1ab6cc47-839b-49d6-9df2-1cf66218369f.avif" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-        <img src="images/11320061-bc8e-438e-b1a1-1b459bcc5f0c.jpeg" loading="lazy" style="width: 100%; flex-shrink: 0; object-fit: cover;" alt="Gîte La Maisonnette">
-    </div>
+    <div class="gallery-stage" id="galleryStage">
+        <div class="carousel-slides">
+            <img src="images/20260521_121603.jpg" alt="Gîte La Maisonnette">
+            <img src="images/20260407_121620.jpg" alt="Gîte La Maisonnette">
+            <img src="images/20260521_121452.jpg" alt="Gîte La Maisonnette">
+            <img src="images/tototata.png" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9447.jpg" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9342.jpg" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9357.jpg" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9411.jpg" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9350.jpg" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9346.jpg" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9397.jpg" alt="Gîte La Maisonnette">
+            <img src="images/IMG_9420.jpg" alt="Gîte La Maisonnette">
+            <img src="images/7f91a0cd-0e9a-470d-873e-043634cdf343.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/ef58dfe5-d6c4-45b2-a2e8-0a76e791ea86.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/95bb9e15-5d8a-4885-82ca-49c49b5cbfe9.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/89b0e83a-b7cd-4474-93c5-3df8f170c4f1.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/1b11977c-32e9-4ac4-b987-25a3e94c7944.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/5fed7ea5-8884-44a9-8b67-ef3df51a1f89.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/080fe3fc-25ea-4ece-a49a-f12813eacc5f.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/dd1a1d2c-f86c-48b4-9e5b-753011582b83.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/be3c7a51-6711-4546-8a2a-11db27f6a58e.jpeg" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/e7fed771-ff02-4ee2-a84e-b88534768620.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/92733df5-5c7d-482b-ab18-d157777bbe91.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/5171127c-9a12-4297-9d46-d52b9e25190c.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/1ab6cc47-839b-49d6-9df2-1cf66218369f.avif" loading="lazy" alt="Gîte La Maisonnette">
+            <img src="images/11320061-bc8e-438e-b1a1-1b459bcc5f0c.jpeg" loading="lazy" alt="Gîte La Maisonnette">
+        </div>
 
-    <button onclick="moveSlide(-1)" class="carousel-btn" style="left: 15px;">❮</button>
-    <button onclick="moveSlide(1)" class="carousel-btn" style="right: 15px;">❯</button>
-    
-    <div id="dot-container" style="position: absolute; bottom: 15px; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 12px; z-index: 10;">
-        <span class="dot" onclick="currentDiv(0)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(1)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(2)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(3)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(4)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(5)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(6)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(7)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(8)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(9)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(10)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(11)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(12)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(13)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(14)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(15)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(16)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(17)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(18)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(19)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(20)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(21)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(22)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(23)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(24)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
-        <span class="dot" onclick="currentDiv(25)" style="height: 10px; width: 10px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer;"></span>
+        <span class="gallery-counter" id="galleryCounter">1 / 26</span>
+        <button type="button" class="gallery-tool-btn gallery-expand-btn" id="galleryExpandBtn" aria-label="Fullscreen" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+        <button type="button" class="gallery-tool-btn gallery-play-btn" id="galleryPlayBtn" aria-label="Pause" title="Pause"><i class="fa-solid fa-pause"></i></button>
+        <button type="button" onclick="event.stopPropagation(); moveSlide(-1)" class="carousel-btn" style="left: 14px;" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" onclick="event.stopPropagation(); moveSlide(1)" class="carousel-btn" style="right: 14px;" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
+    <div class="gallery-thumbs" id="galleryThumbs"></div>
 </section>
 
         <section id="localisation" class="section-card section-card--green" style="text-align: center;">
@@ -627,21 +765,64 @@
 
     <script>
         let slideIndex = 0;
+        let isPlaying = true;
+        let isHovered = false;
         const slidesContainer = document.querySelector('.carousel-slides');
-        const dots = document.querySelectorAll('.dot');
+        const slideImages = slidesContainer ? Array.from(slidesContainer.querySelectorAll('img')) : [];
+        const totalSlides = slideImages.length;
+        const counterEl = document.getElementById('galleryCounter');
+        const thumbsContainer = document.getElementById('galleryThumbs');
+        const galleryStage = document.getElementById('galleryStage');
+        const expandBtn = document.getElementById('galleryExpandBtn');
+        const playBtn = document.getElementById('galleryPlayBtn');
+        let thumbEls = [];
+
+        if (thumbsContainer && totalSlides) {
+            slideImages.forEach((img, idx) => {
+                const t = document.createElement('img');
+                t.src = img.getAttribute('src');
+                t.alt = img.alt || 'Gîte La Maisonnette';
+                t.loading = 'lazy';
+                t.className = 'gallery-thumb';
+                t.addEventListener('click', () => currentDiv(idx));
+                thumbsContainer.appendChild(t);
+            });
+            thumbEls = Array.from(thumbsContainer.querySelectorAll('.gallery-thumb'));
+        }
+
+        const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox';
+        lightbox.innerHTML = `
+            <span class="lightbox-counter" id="lbCounter">1 / ${totalSlides}</span>
+            <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+            <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+            <img class="lightbox-img" id="lbImg" alt="Gîte La Maisonnette">
+            <button type="button" class="lightbox-nav lightbox-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        `;
+        document.body.appendChild(lightbox);
+        const lbImg = document.getElementById('lbImg');
+        const lbCounter = document.getElementById('lbCounter');
 
         function updateCarousel() {
-            if (slidesContainer) {
-                slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
-                dots.forEach((dot, index) => {
-                    dot.style.backgroundColor = (index === slideIndex) ? "white" : "rgba(255,255,255,0.5)";
-                });
+            if (!slidesContainer || !totalSlides) return;
+            slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+            const label = `${slideIndex + 1} / ${totalSlides}`;
+            if (counterEl) counterEl.textContent = label;
+            if (lbCounter) lbCounter.textContent = label;
+            if (lightbox.classList.contains('open') && lbImg) {
+                lbImg.src = slideImages[slideIndex].getAttribute('src');
+            }
+            thumbEls.forEach((el, idx) => {
+                el.classList.toggle('active', idx === slideIndex);
+            });
+            if (thumbEls[slideIndex]) {
+                thumbEls[slideIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
         }
 
         function moveSlide(n) {
-            const total = slidesContainer.children.length;
-            slideIndex = (slideIndex + n + total) % total;
+            if (!totalSlides) return;
+            slideIndex = (slideIndex + n + totalSlides) % totalSlides;
             updateCarousel();
         }
 
@@ -650,7 +831,63 @@
             updateCarousel();
         }
 
-        setInterval(() => moveSlide(1), 6000);
+        function openLightbox() {
+            if (!totalSlides) return;
+            lbImg.src = slideImages[slideIndex].getAttribute('src');
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        if (galleryStage) {
+            galleryStage.addEventListener('click', openLightbox);
+            galleryStage.addEventListener('mouseenter', () => { isHovered = true; });
+            galleryStage.addEventListener('mouseleave', () => { isHovered = false; });
+        }
+        if (expandBtn) {
+            expandBtn.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(); });
+        }
+        if (playBtn) {
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                isPlaying = !isPlaying;
+                playBtn.innerHTML = isPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+            });
+        }
+
+        lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+        lightbox.querySelector('.lightbox-prev').addEventListener('click', (e) => { e.stopPropagation(); moveSlide(-1); });
+        lightbox.querySelector('.lightbox-next').addEventListener('click', (e) => { e.stopPropagation(); moveSlide(1); });
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') moveSlide(-1);
+            if (e.key === 'ArrowRight') moveSlide(1);
+        });
+
+        function attachSwipe(el) {
+            if (!el) return;
+            let startX = 0;
+            el.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+            el.addEventListener('touchend', (e) => {
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 45) moveSlide(diff > 0 ? 1 : -1);
+            }, { passive: true });
+        }
+        attachSwipe(galleryStage);
+        attachSwipe(lightbox);
+
+        setInterval(() => {
+            if (isPlaying && !isHovered && !lightbox.classList.contains('open')) {
+                moveSlide(1);
+            }
+        }, 6000);
         updateCarousel();
     </script>
 
